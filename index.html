@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-color="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinesh Karthik | Software and ML Engineer</title>
+<meta name="description" content="Portfolio of Dinesh Karthik: machine learning, RAG, and full-stack projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#summary">Dinesh Karthik</a>
+  <div class="bar-right">
+    <details class="menu">
+      <summary class="appearance">Appearance</summary>
+      <div class="panel">
+        <p class="lbl">Theme</p>
+        <div class="seg" id="themeSeg">
+          <button data-theme="light">Light</button>
+          <button data-theme="dark">Dark</button>
+          <button data-theme="system">System</button>
+        </div>
+        <p class="lbl">Color</p>
+        <div class="swatches" id="swatches">
+          <button data-accent="red" title="Red" style="--c:#c41635"></button>
+          <button data-accent="orange" title="Orange" style="--c:#b83a1f"></button>
+          <button data-accent="green" title="Green" style="--c:#16754d"></button>
+          <button data-accent="blue" title="Blue" style="--c:#1854b4"></button>
+          <button data-accent="pink" title="Pink" style="--c:#b31283"></button>
+        </div>
+      </div>
+    </details>
+    <details class="menu">
+      <summary class="pill">Sections</summary>
+      <nav class="panel">
+        <a href="#summary">Summary</a>
+        <a href="#film">Introduction film</a>
+        <a href="#skills">How I can help</a>
+        <a href="#tools">Tools and technical skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#credentials">Credentials and learning</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+  <div class="clouds" aria-hidden="true">
+    <svg class="cloud c1" viewBox="0 0 120 60"><path d="M25 50a18 18 0 0 1 2-36 24 24 0 0 1 46-4 20 20 0 0 1 22 40z"/></svg>
+    <svg class="cloud c2" viewBox="0 0 120 60"><path d="M25 50a18 18 0 0 1 2-36 24 24 0 0 1 46-4 20 20 0 0 1 22 40z"/></svg>
+  </div>
+
+  <section id="summary" class="wrap hero">
+    <h1><span>Dinesh</span><span>Karthik</span></h1>
+    <div class="hero-side">
+      <h2>Software that<br>ships models.</h2>
+      <p>I build software, study machine learning, and ship it. My work turns data into tools people can use.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View my work</a>
+        <a class="btn" href="https://github.com/Dinesh5331" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="film" class="block">
+    <div class="wrap reveal">
+      <h2 class="sec">The introduction film</h2>
+      <p class="sub">What I build, and what it runs on.</p>
+      <div class="film">
+        <!-- <video src="assets/intro.mp4" controls poster="assets/poster.jpg"></video> -->
+        <span>Film coming soon</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="block grid-bg">
+    <div class="wrap reveal">
+      <h2 class="sec">How I can help</h2>
+      <p class="sub">Four areas of work: software, automation, evidence, and answers you can trace.</p>
+      <div class="cards" id="helpCards"></div>
+    </div>
+  </section>
+
+  <section id="tools" class="block inv">
+    <div class="wrap reveal">
+      <h2 class="sec">Tools and technical skills</h2>
+      <p class="sub">The tools and methods behind the work, grouped by area, from languages to delivery.</p>
+      <div class="tool-groups" id="toolGroups"></div>
+    </div>
+  </section>
+
+  <section id="experience" class="block">
+    <div class="wrap reveal">
+      <h2 class="sec">Experience</h2>
+      <p class="sub">Roles, what I built, and the result it had.</p>
+      <div class="timeline" id="expList"></div>
+    </div>
+  </section>
+
+  <section id="education" class="block inv">
+    <div class="wrap reveal">
+      <h2 class="sec">Education</h2>
+      <p class="sub">Degrees, awards, and coursework.</p>
+      <div class="timeline" id="eduList"></div>
+    </div>
+  </section>
+
+  <section id="credentials" class="block">
+    <div class="wrap reveal">
+      <h2 class="sec">Credentials and learning</h2>
+      <p class="sub">Certificates and courses, each naming its provider and type.</p>
+      <div class="chips" id="credList"></div>
+    </div>
+  </section>
+
+  <section id="research" class="block inv">
+    <div class="wrap reveal">
+      <h2 class="sec">Research</h2>
+      <p class="sub">Papers and studies, in plain language.</p>
+      <div class="cards" id="resList"></div>
+    </div>
+  </section>
+
+  <section id="projects" class="block">
+    <div class="wrap reveal">
+      <h2 class="sec">Find a project</h2>
+      <p class="sub">Selected projects and archived work from <a href="https://github.com/Dinesh5331" target="_blank" rel="noopener">GitHub</a>, searchable by name, purpose, or tool.</p>
+      <input id="search" type="search" placeholder="Search projects" aria-label="Search projects">
+      <div class="filters" id="filters"></div>
+      <h3 class="subhead">Selected projects</h3>
+      <div class="grid" id="featured"></div>
+      <h3 class="subhead">Archive</h3>
+      <div class="grid" id="archive"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="block inv contact">
+    <div class="wrap reveal">
+      <h2 class="sec">Tell me what you want to improve.</h2>
+      <p class="sub">Reach out about a role or project in software, machine learning, or data.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/Dinesh5331" target="_blank" rel="noopener">github.com/Dinesh5331</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="yr"></span> Dinesh Karthik</footer>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
