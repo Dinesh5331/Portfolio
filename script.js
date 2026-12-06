@@ -44,8 +44,6 @@ const timeline = (list) => list.map(x => `<div class="item"><h3>${esc(x.title)}<
   <div><span class="org">${esc(x.org)}</span> <span class="when">· ${esc(x.when)}</span></div><p>${esc(x.text)}</p></div>`).join('');
 $('#expList').innerHTML = timeline(EXPERIENCE);
 $('#eduList').innerHTML = timeline(EDUCATION);
-$('#credList').innerHTML = CREDENTIALS.map(c => `<span>${esc(c)}</span>`).join('');
-$('#resList').innerHTML = RESEARCH.map(r => `<div class="card"><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></div>`).join('');
 
 /* projects */
 const HIDE = new Set(['Personal-website', USER]);
@@ -73,7 +71,11 @@ function render() {
 }
 
 function setRepos(list) {
-  repos = list.filter(r => !r.fork && !HIDE.has(r.name));
+  const curated = Object.fromEntries(FALLBACK.map(r => [r.name, r]));
+  repos = list.filter(r => !r.fork && !HIDE.has(r.name)).map(r => {
+    const c = curated[r.name] || {};
+    return { ...r, description: c.description || r.description, homepage: c.homepage || r.homepage };
+  });
   const langs = ['All', ...new Set(repos.map(r => r.language).filter(Boolean))];
   $('#filters').innerHTML = langs.map(l => `<button data-l="${esc(l)}" class="${l === lang ? 'on' : ''}">${esc(l)}</button>`).join('');
   render();

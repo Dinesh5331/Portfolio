@@ -1,56 +1,49 @@
-// Edit this file to personalise the site. Items marked TODO are placeholders.
 const USER = 'Dinesh5331';
 
 const HELP = [
-  ['Build tools people can use.', 'Web apps and APIs that take a model from a notebook to something a user can open.'],
-  ['Reduce repetitive work.', 'OCR, document processing, and bots that take over manual steps.'],
-  ['Test ideas against evidence.', 'Classical ML pipelines with tracked experiments, A/B tests, and honest metrics.'],
-  ['Make answers traceable.', 'RAG assistants that ground responses in source documents.']
+  ['Build ML systems end to end.', 'Data pipelines, models, retrieval, APIs and deployment, from raw data to something a user can open.'],
+  ['Ground answers in sources.', 'Hybrid retrieval with reranking and citations, so every answer traces back to a document.'],
+  ['Test ideas against evidence.', 'Release gates, champion and challenger A/B tests, drift monitoring, and frozen evaluations.'],
+  ['Reduce repetitive work.', 'OCR, document processing and job queues that take over manual steps.']
 ];
 
 const TOOLS = {
-  'Languages': ['Python', 'JavaScript', 'SQL'],
-  'ML and data': ['scikit-learn', 'MLflow', 'RAG', 'OCR', 'Jupyter'],
-  'Apps and delivery': ['Flask', 'Docker', 'GitHub Actions', 'Vercel', 'Render']
+  'Languages': ['Python', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'SQL'],
+  'AI and ML': ['PyTorch', 'TensorFlow', 'scikit-learn', 'XGBoost', 'pandas', 'NumPy', 'FAISS', 'BM25', 'pgvector', 'Ollama', 'Groq', 'Fireworks AI', 'Tesseract OCR'],
+  'Backend and frontend': ['FastAPI', 'Next.js', 'React', 'Node.js', 'PostgreSQL'],
+  'Delivery': ['Docker', 'GitHub Actions', 'Git', 'Render', 'Vercel', 'MLflow']
 };
 
-// TODO: replace with your real experience
 const EXPERIENCE = [
-  { title: 'Your role title', org: 'Company', when: 'Start – Present', text: 'One or two lines on what you built and the result it had.' }
+  { title: 'AMD Developer Hackathon', org: 'Validator-Gated AI Agent', when: '2026',
+    text: 'Built a token-efficient agent with local solvers, model routing and output validation. It scored 86.36% on a 44-task frozen evaluation.' },
+  { title: 'SHL Assessment Recommender', org: 'Conversational agent', when: '2026',
+    text: 'Built a multi-turn agent that recommends assessments grounded in the SHL product catalog, using FastAPI and Groq.' }
 ];
 
-// TODO: replace with your real education
 const EDUCATION = [
-  { title: 'Degree, Field', org: 'University', when: 'Start – End', text: 'Focus areas, honours, or relevant coursework.' }
+  { title: 'B.Tech, Computer Science and Engineering', org: 'SRM University', when: 'Undergraduate',
+    text: 'Focus on retrieval-augmented generation, applied machine learning, and MLOps basics.' }
 ];
 
-// TODO: replace with real certificates and courses
-const CREDENTIALS = ['Certificate or course name', 'Another credential'];
-
-// TODO: replace with papers or research work
-const RESEARCH = [
-  { title: 'Research topic or paper title', text: 'A plain-language sentence on what you tested and found.' }
-];
-
-// Projects shown first, in this order. Others fall into the archive.
-const FEATURED = ['TaxEase', 'airconnex', 'Erythemato-Squamous'];
+const FEATURED = ['TaxEase', 'airconnex', 'Lenny-Podcast', 'amd-hackathon', 'SHL'];
 
 const FALLBACK = [
-  ['TaxEase', 'A tax assistance platform for ITR recommendations, document processing, and tax filing guidance using RAG and OCR.', 'Python', 'https://tax-ease-ep2t.vercel.app'],
-  ['airconnex', 'Flight connection risk classifier (Safe / Tight / Risky) for 50 airports, with an MLOps pipeline, A/B testing and Render deployment.', 'Python', 'https://airconnex.onrender.com/'],
+  ['TaxEase', 'Full-stack tax assistant for Indian ITR guidance and Form 16 processing, using hybrid retrieval with cross-encoder reranking and OCR.', 'Python', 'https://tax-ease-ep2t.vercel.app'],
+  ['airconnex', 'Flight connection risk classifier with a release gate, champion and challenger A/B testing and drift monitoring, trained on simulated data.', 'Python', 'https://airconnex.onrender.com/'],
+  ['Lenny-Podcast', 'Research workspace that answers product and growth questions from podcast transcripts with grounded citations.', 'Python', ''],
+  ['amd-hackathon', 'Token-efficient agent for the AMD Developer Hackathon: local solvers, model routing and output validation. 86.36% on a 44-task frozen evaluation.', 'Python', ''],
+  ['SHL', 'Multi-turn conversational agent that recommends assessments grounded in the SHL product catalog.', 'Python', ''],
+  ['LexAssist', 'Legal document RAG with adaptive query rewriting, dynamic top-k and similarity filtering.', 'Python', ''],
+  ['Resenas', 'Hotel review sentiment analysis with a stacked Bi-LSTM and a React interface.', 'JavaScript', ''],
+  ['LinguaSign', 'Real-time sign recognition from hand landmarks using a graph neural network.', 'Jupyter Notebook', ''],
+  ['QueueCTL', 'CLI job queue with persistence, retries, exponential backoff and a dead letter queue.', 'Python', ''],
   ['Erythemato-Squamous', 'ML pipeline, web app and REST API classifying six skin diseases from the UCI Dermatology dataset, with MLflow, CI/CD and Docker.', 'Python', ''],
   ['Rumor-detection-time-window-propagation', '', 'Python', ''],
   ['Vulnerability-Patch-Priority', '', 'Python', ''],
-  ['QueueCTL', '', 'Python', ''],
-  ['LexAssist', '', 'Python', ''],
   ['RAG', '', 'Jupyter Notebook', ''],
-  ['LinguaSign', '', 'Jupyter Notebook', ''],
-  ['Resenas', '', 'JavaScript', ''],
   ['chatbot', '', 'Python', ''],
-  ['SHL', '', 'Python', ''],
-  ['amd-hackathon', '', 'Python', ''],
-  ['Lenny-Podcast', '', 'Python', ''],
   ['instagrambot', '', 'Python', '']
 ].map(([name, description, language, homepage]) => ({
-  name, description, language, homepage: homepage, html_url: `https://github.com/${USER}/${name}`, fork: false
+  name, description, language, homepage, html_url: `https://github.com/${USER}/${name}`, fork: false
 }));
