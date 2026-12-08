@@ -8,22 +8,27 @@ const HELP = [
 ];
 
 const TOOLS = {
-  'Languages': ['Python', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'SQL'],
+  'Languages': ['Python', 'Java', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'SQL'],
   'AI and ML': ['PyTorch', 'TensorFlow', 'scikit-learn', 'XGBoost', 'pandas', 'NumPy', 'FAISS', 'BM25', 'pgvector', 'Ollama', 'Groq', 'Fireworks AI', 'Tesseract OCR'],
   'Backend and frontend': ['FastAPI', 'Next.js', 'React', 'Node.js', 'PostgreSQL'],
   'Delivery': ['Docker', 'GitHub Actions', 'Git', 'Render', 'Vercel', 'MLflow']
 };
 
 const EXPERIENCE = [
-  { title: 'AMD Developer Hackathon', org: 'Validator-Gated AI Agent', when: '2026',
-    text: 'Built a token-efficient agent with local solvers, model routing and output validation. It scored 86.36% on a 44-task frozen evaluation.' },
-  { title: 'SHL Assessment Recommender', org: 'Conversational agent', when: '2026',
-    text: 'Built a multi-turn agent that recommends assessments grounded in the SHL product catalog, using FastAPI and Groq.' }
+  { title: 'The Andhra Pradesh State Co-operative Bank Ltd', when: 'Jun 2025 – Aug 2025' },
+  { title: 'HCLTech Ltd', when: 'Mar 2025 – May 2025' }
 ];
 
 const EDUCATION = [
-  { title: 'B.Tech, Computer Science and Engineering', org: 'SRM University', when: 'Undergraduate',
+  { title: 'B.Tech, Computer Science and Engineering', org: 'SRM University, AP', when: 'Undergraduate',
     text: 'Focus on retrieval-augmented generation, applied machine learning, and MLOps basics.' }
+];
+
+const CREDENTIALS = [
+  { title: 'Oracle Certified Professional: Java SE 17 Developer', org: 'Oracle', when: 'Issued Feb 2026',
+    url: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=E39457C6C0C3B858D521C4F2BFA4B953A98217ED8C0B9CD9CFFC75E156B59E62' },
+  { title: 'The Complete SQL Bootcamp: Go from Zero to Hero', org: 'Udemy', when: 'Issued Feb 2025',
+    id: 'UC-7cb9b72f-b59b-4daf-89e7-5f2b56972ecd' }
 ];
 
 const FEATURED = ['TaxEase', 'airconnex', 'Lenny-Podcast', 'amd-hackathon', 'SHL'];

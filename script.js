@@ -41,9 +41,15 @@ $('#helpCards').innerHTML = HELP.map(([t, d]) => `<div class="card"><h3>${esc(t)
 $('#toolGroups').innerHTML = Object.entries(TOOLS).map(([g, items]) =>
   `<div><h3>${esc(g)}</h3><div class="chips">${items.map(i => `<span>${esc(i)}</span>`).join('')}</div></div>`).join('');
 const timeline = (list) => list.map(x => `<div class="item"><h3>${esc(x.title)}</h3>
-  <div><span class="org">${esc(x.org)}</span> <span class="when">· ${esc(x.when)}</span></div><p>${esc(x.text)}</p></div>`).join('');
+  <div>${x.org ? `<span class="org">${esc(x.org)}</span> <span class="when">· ${esc(x.when)}</span>` : `<span class="when">${esc(x.when)}</span>`}</div>
+  ${x.text ? `<p>${esc(x.text)}</p>` : ''}</div>`).join('');
 $('#expList').innerHTML = timeline(EXPERIENCE);
 $('#eduList').innerHTML = timeline(EDUCATION);
+$('#credList').innerHTML = CREDENTIALS.map(c => `<div class="card">
+  <div class="meta"><span class="tag">${esc(c.org)}</span><span>${esc(c.when)}</span></div>
+  <h3>${esc(c.title)}</h3>
+  ${c.id ? `<p>Credential ID ${esc(c.id)}</p>` : ''}
+  ${c.url ? `<div class="links"><a href="${esc(c.url)}" target="_blank" rel="noopener">Show credential</a></div>` : ''}</div>`).join('');
 
 /* projects */
 const HIDE = new Set(['Personal-website', USER]);
