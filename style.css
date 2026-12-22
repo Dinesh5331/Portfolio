@@ -129,3 +129,28 @@ footer{padding:34px var(--gutter);font-size:12px;color:var(--muted);background:v
   .card{padding:24px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* project cards, stats, details */
+.where{margin:-8px 0 26px!important;font-size:13px;font-weight:500}
+.tool-groups h3 span{margin-left:4px;color:var(--accent)}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:30px}
+.searchrow #search{margin:0}
+.count{margin-top:14px;font-size:13px;color:var(--muted)}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px;margin-top:18px}
+.project{display:flex;flex-direction:column;gap:14px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:36px 32px 32px;transition:border-color .2s}
+.project:hover{border-color:var(--accent)}
+.project h3{font-size:clamp(24px,2.2vw,30px);font-weight:500;line-height:1.1;letter-spacing:-.025em}
+.project>p{color:var(--muted);font-size:15px}
+.project.mini{padding:26px}
+.project.mini h3{font-size:20px}
+.project.mini p{flex:1}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0}
+.stats div{min-width:0}
+.stats dt{font-size:26px;font-weight:600;letter-spacing:-.03em;color:var(--accent);line-height:1.1}
+.stats dd{margin:2px 0 0;font-size:12px;color:var(--muted);max-width:18ch}
+.project details{border-top:1px solid var(--rule);padding-top:14px}
+.project summary{cursor:pointer;font-size:14px;font-weight:500}
+.project ul{margin:12px 0 14px 18px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:8px}
+.chips.small span{padding:5px 12px;font-size:12px}
+.langs span b{font-weight:600;margin-right:6px}
+.searchrow .btn{padding:12px 20px}

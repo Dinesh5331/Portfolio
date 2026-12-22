@@ -61,6 +61,7 @@
     <div class="hero-side">
       <h2>Machine learning<br>that ships.</h2>
       <p>I build machine learning systems end to end: data pipelines, models, retrieval, APIs and deployment.</p>
+      <p class="where">Final-year computer science student at SRM University AP, Andhra Pradesh, India.</p>
       <div class="cta">
         <a class="btn primary" href="#projects">View my work</a>
         <a class="btn" href="https://github.com/Dinesh5331" target="_blank" rel="noopener">GitHub</a>
@@ -80,7 +81,7 @@
   <section id="tools" class="block inv">
     <div class="wrap reveal">
       <h2 class="sec">Tools and technical skills</h2>
-      <p class="sub">The tools and methods behind the work, grouped by area, from languages to delivery.</p>
+      <p class="sub" id="toolsSub"></p>
       <div class="tool-groups" id="toolGroups"></div>
     </div>
   </section>
@@ -98,6 +99,8 @@
       <h2 class="sec">Education</h2>
       <p class="sub">Where I study, and what I focus on.</p>
       <div class="timeline" id="eduList"></div>
+      <h3 class="subhead">Languages</h3>
+      <div class="chips langs" id="langList"></div>
     </div>
   </section>
 
@@ -114,12 +117,15 @@
   <section id="projects" class="block">
     <div class="wrap reveal">
       <h2 class="sec">Find a project</h2>
-      <p class="sub">Selected projects and archived work from <a href="https://github.com/Dinesh5331" target="_blank" rel="noopener">GitHub</a>, searchable by name, purpose, or tool.</p>
-      <input id="search" type="search" placeholder="Search projects" aria-label="Search projects">
+      <p class="sub">Selected projects and other work from <a href="https://github.com/Dinesh5331" target="_blank" rel="noopener">GitHub</a>, searchable by name, purpose, or tool.</p>
+      <div class="searchrow">
+        <input id="search" type="search" placeholder="Search projects" aria-label="Search projects">
+        <button class="btn" id="clear" type="button">Clear search</button>
+      </div>
       <div class="filters" id="filters"></div>
-      <h3 class="subhead">Selected projects</h3>
-      <div class="grid" id="featured"></div>
-      <h3 class="subhead">Archive</h3>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="projects" id="featured"></div>
+      <h3 class="subhead" id="archiveHead">More on GitHub</h3>
       <div class="grid" id="archive"></div>
     </div>
   </section>
