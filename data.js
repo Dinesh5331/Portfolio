@@ -20,13 +20,18 @@ const TOOLS = {
 };
 
 const EXPERIENCE = [
-  { title: 'Data Analyst', org: 'The Andhra Pradesh State Cooperative Bank Ltd. (APCOB)', when: 'Jun 2025 – Aug 2025' },
-  { title: 'Intern', org: 'HCLTech', when: 'Mar 2025 – May 2025' }
+  { id: 'apcob', jump: 'APCOB - Data analysis', logo: 'APCOB', title: 'Data Analyst',
+    org: 'The Andhra Pradesh State Cooperative Bank Ltd. (APCOB)', when: 'Jun 2025 to Aug 2025',
+    details: [['Role', 'Data Analyst'], ['Organization', 'The Andhra Pradesh State Cooperative Bank Ltd.'], ['Period', 'June 2025 to August 2025, three months'], ['Area', 'Data analytics and business intelligence']] },
+  { id: 'hcltech', jump: 'HCLTech - Internship', logo: 'HCL', title: 'Intern',
+    org: 'HCLTech', when: 'Mar 2025 to May 2025',
+    details: [['Role', 'Intern'], ['Organization', 'HCLTech'], ['Period', 'March 2025 to May 2025, three months']] }
 ];
 
 const EDUCATION = [
-  { title: 'Bachelor of Technology, Computer Science', org: 'SRM University AP', when: 'Sep 2023 – Jun 2027',
-    text: 'Final year, based in Guntur, Andhra Pradesh. Focus on deep learning, retrieval-augmented generation, and how reliable products are built behind the scenes.' }
+  { id: 'srm', logo: 'SRM', title: 'Bachelor of Technology, Computer Science',
+    org: 'SRM University AP, Andhra Pradesh, India', when: 'Sep 2023 to Jun 2027',
+    details: [['Degree', 'Bachelor of Technology (BTech)'], ['Field', 'Computer Science'], ['Status', 'Final year'], ['Focus', 'Deep learning, retrieval-augmented generation, and how reliable products are built behind the scenes']] }
 ];
 
 const LANGUAGES = [

@@ -36,17 +36,55 @@ addEventListener('scroll', () => {
 const io = new IntersectionObserver((es) => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: 0.05 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+/* collapsible sections */
+document.querySelectorAll('.section-toggle').forEach(btn => btn.addEventListener('click', () => {
+  const open = btn.getAttribute('aria-expanded') !== 'true';
+  btn.setAttribute('aria-expanded', open);
+  btn.setAttribute('aria-label', (open ? 'Collapse' : 'Expand') + btn.getAttribute('aria-label').replace(/^\w+/, ''));
+  document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('collapsed', !open);
+}));
+
+/* route line: fills as you scroll through the list, dots light up when reached */
+const routes = [...document.querySelectorAll('.roles')];
+function updateRoutes() {
+  const vh = innerHeight;
+  routes.forEach(r => {
+    const box = r.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (vh * 0.65 - box.top) / (box.height || 1)));
+    r.style.setProperty('--p', p);
+    r.querySelectorAll('.role').forEach(x => x.classList.toggle('reached', x.getBoundingClientRect().top < vh * 0.65));
+  });
+}
+addEventListener('scroll', updateRoutes, { passive: true });
+addEventListener('resize', updateRoutes);
+setTimeout(updateRoutes, 50);
+
 /* static sections */
 $('#helpCards').innerHTML = HELP.map(([t, d]) => `<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
 const toolCount = Object.values(TOOLS).reduce((n, l) => n + l.length, 0);
 $('#toolsSub').textContent = `${toolCount} tools and methods behind the work, grouped into ${Object.keys(TOOLS).length} areas, from languages to delivery.`;
 $('#toolGroups').innerHTML = Object.entries(TOOLS).map(([g, items]) =>
   `<div><h3>${esc(g)} <span>${items.length}</span></h3><div class="chips">${items.map(i => `<span>${esc(i)}</span>`).join('')}</div></div>`).join('');
-const timeline = (list) => list.map(x => `<div class="item"><h3>${esc(x.title)}</h3>
-  <div>${x.org ? `<span class="org">${esc(x.org)}</span> <span class="when">· ${esc(x.when)}</span>` : `<span class="when">${esc(x.when)}</span>`}</div>
-  ${x.text ? `<p>${esc(x.text)}</p>` : ''}</div>`).join('');
-$('#expList').innerHTML = timeline(EXPERIENCE);
-$('#eduList').innerHTML = timeline(EDUCATION);
+const roleRow = (x) => `<article class="role" id="role-${x.id}">
+  <button class="role-head" type="button" aria-expanded="false" aria-controls="role-${x.id}-body">
+    <span class="logo">${esc(x.logo)}</span>
+    <span class="role-main"><h3>${esc(x.title)}</h3><span class="role-org">${esc(x.org)}</span><span class="date-pill">${esc(x.when)}</span></span>
+    <span class="plus" aria-hidden="true"></span></button>
+  <div class="role-body" id="role-${x.id}-body"><div class="role-inner"><dl>${x.details.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div></div></article>`;
+$('#expList').innerHTML = EXPERIENCE.map(roleRow).join('');
+$('#eduList').innerHTML = EDUCATION.map(roleRow).join('');
+$('#role-jump').innerHTML += EXPERIENCE.map(x => `<option value="role-${x.id}">${esc(x.jump)}</option>`).join('');
+document.addEventListener('click', (e) => {
+  const head = e.target.closest('.role-head');
+  if (head) head.setAttribute('aria-expanded', head.getAttribute('aria-expanded') !== 'true');
+});
+$('#role-jump').onchange = (e) => {
+  const el = document.getElementById(e.target.value);
+  if (!el) return;
+  el.querySelector('.role-head').setAttribute('aria-expanded', 'true');
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  e.target.value = '';
+};
 $('#langList').innerHTML = LANGUAGES.map(([l, lv]) => `<span><b>${esc(l)}</b> ${esc(lv)}</span>`).join('');
 $('#credList').innerHTML = CREDENTIALS.map(c => `<div class="card">
   <div class="meta"><span class="tag">${esc(c.org)}</span><span>${esc(c.when)}</span></div>
@@ -111,3 +149,10 @@ fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`)
     render();
   })
   .catch(() => {});
+
+/* stagger indices for entrance animations */
+function setStagger() {
+  document.querySelectorAll('.chips, .cards, .projects').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
+}
+setStagger();
+new MutationObserver(setStagger).observe(document.body, { childList: true, subtree: true });
