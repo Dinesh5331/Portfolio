@@ -71,7 +71,7 @@ const PROJECTS = [
       'OCR and LLM Form 16 pipeline (PyTesseract, Groq) with PAN masking. Decision support only: it does not file returns or give tax advice.'
     ],
     tools: ['Python', 'FastAPI', 'Groq', 'LangChain', 'FAISS', 'BM25', 'RAGAS', 'PyTesseract', 'PostgreSQL', 'Next.js', 'TypeScript'] },
-  { title: 'VisionEstate', cat: 'AI and automation',
+  { title: 'VisionEstate', cat: 'AI and automation', repoUrl: 'https://github.com/asrithtanniru/VisionEstate',
     summary: 'A real estate image analysis platform with room classification, natural-language image search and duplicate-listing detection.',
     stats: [['2nd runner-up', 'Datathon 2026'], ['512-d', 'CLIP embeddings']],
     built: [

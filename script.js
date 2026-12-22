@@ -108,7 +108,7 @@ function projectCard(p, i) {
       <ul>${p.built.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
       <div class="chips small">${p.tools.map(t => `<span>${esc(t)}</span>`).join('')}</div>
     </details>
-    <div class="links">${p.repo ? `<a href="${ghUrl(p.repo)}" target="_blank" rel="noopener">GitHub</a>` : ''}
+    <div class="links">${p.repo || p.repoUrl ? `<a href="${p.repoUrl || ghUrl(p.repo)}" target="_blank" rel="noopener">GitHub</a>` : ''}
       ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo</a>` : ''}</div></article>`;
 }
 function archiveCard(r) {
