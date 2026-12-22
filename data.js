@@ -9,29 +9,37 @@ const HELP = [
 ];
 
 const TOOLS = {
-  'Languages': ['Python', 'Java', 'C', 'TypeScript', 'JavaScript', 'SQL', 'HTML', 'CSS'],
-  'Machine learning': ['PyTorch', 'PyTorch Geometric', 'TensorFlow', 'scikit-learn', 'XGBoost', 'Random Forest', 'Graph neural networks', 'SMOTE'],
-  'Language models and retrieval': ['RAG', 'FAISS', 'BM25', 'pgvector', 'Sentence-BERT', 'Cross-encoder reranking', 'Groq', 'Fireworks AI', 'Ollama', 'Tesseract OCR'],
+  'Languages': ['Python', 'Java', 'C', 'C++', 'TypeScript', 'JavaScript', 'SQL', 'HTML', 'CSS'],
+  'Machine learning': ['PyTorch', 'PyTorch Geometric', 'TensorFlow', 'Keras', 'torchvision', 'ResNet50', 'Transfer learning', 'KNN', 'YOLO', 'scikit-learn', 'XGBoost', 'Random Forest', 'Graph neural networks', 'SMOTE'],
+  'Language models and retrieval': ['LLMs', 'RAG', 'LangChain', 'RAGAS', 'HuggingFace', 'OpenCLIP', 'OpenAI and Gemini APIs', 'NLTK', 'Reciprocal Rank Fusion', 'FAISS', 'BM25', 'pgvector', 'Sentence-BERT', 'Cross-encoder reranking', 'Groq', 'Fireworks AI', 'Ollama', 'Tesseract OCR'],
   'Data and analysis': ['pandas', 'NumPy', 'Jupyter', 'MLflow', 'Data validation', 'Backtesting'],
   'Databases': ['PostgreSQL', 'MySQL', 'Microsoft SQL Server', 'SQLite'],
-  'Web and apps': ['FastAPI', 'Next.js', 'React', 'Node.js', 'Tkinter', 'REST APIs'],
-  'Vision': ['MediaPipe', 'OpenCV'],
+  'Web and apps': ['FastAPI', 'Pydantic', 'SQLAlchemy', 'JWT', 'bcrypt', 'Next.js', 'React', 'Vite', 'TailwindCSS', 'Node.js', 'Tkinter', 'REST APIs'],
+  'Vision': ['MediaPipe', 'OpenCV', 'PyMuPDF'],
   'Delivery': ['Docker', 'GitHub Actions', 'Git', 'Render', 'Vercel']
 };
 
 const EXPERIENCE = [
-  { id: 'apcob', jump: 'APCOB - Data analysis', logo: 'APCOB', title: 'Data Analyst',
-    org: 'The Andhra Pradesh State Cooperative Bank Ltd. (APCOB)', when: 'Jun 2025 to Aug 2025',
-    details: [['Role', 'Data Analyst'], ['Organization', 'The Andhra Pradesh State Cooperative Bank Ltd.'], ['Period', 'June 2025 to August 2025, three months'], ['Area', 'Data analytics and business intelligence']] },
-  { id: 'hcltech', jump: 'HCLTech - Internship', logo: 'HCL', title: 'Intern',
+  { id: 'apcob', jump: 'APCOB - Banking data', logo: 'APCOB', title: 'Intern, on-site',
+    org: 'The Andhra Pradesh State Co-operative Bank Ltd', when: 'Jun 2025 to Aug 2025',
+    details: [
+      ['Reconciliation tool', 'Built a tool that matches and validates transactions across CBS, SFMS and settlement records, with automated discrepancy reports. It reduced manual effort by 90%.'],
+      ['File processing', 'Built a GUI application that parses and validates multiple banking files, with ETL workflows that load into SQL Server using bulk inserts and stored procedures.'],
+      ['SQL and reporting', 'Designed and optimized SQL queries to extract, transform, validate and aggregate large volumes of transactional data, for reporting pipelines, audit trails and better data quality.']
+    ] },
+  { id: 'hcltech', jump: 'HCLTech - Data pipeline', logo: 'HCL', title: 'Intern, remote',
     org: 'HCLTech', when: 'Mar 2025 to May 2025',
-    details: [['Role', 'Intern'], ['Organization', 'HCLTech'], ['Period', 'March 2025 to May 2025, three months']] }
+    details: [
+      ['Data pipeline', 'Built a MySQL-based pipeline that stores videos, extracted frames and YOLO detection results for processing and analytics.'],
+      ['Traffic model', 'Developed a KNN model for traffic congestion classification and fed its predictions into the traffic analytics workflow.']
+    ] }
 ];
 
 const EDUCATION = [
-  { id: 'srm', logo: 'SRM', title: 'Bachelor of Technology, Computer Science',
-    org: 'SRM University AP, Andhra Pradesh, India', when: 'Sep 2023 to Jun 2027',
-    details: [['Degree', 'Bachelor of Technology (BTech)'], ['Field', 'Computer Science'], ['Status', 'Final year'], ['Focus', 'Deep learning, retrieval-augmented generation, and how reliable products are built behind the scenes']] }
+  { id: 'srm', logo: 'SRM', title: 'Bachelor of Technology, Computer Science and Engineering',
+    org: 'SRM University AP, Andhra Pradesh, India', when: 'Sep 2023 to May 2027',
+    details: [['Status', 'Final year, expected May 2027'], ['CGPA', '8.77'],
+      ['Coursework', 'Data Structures and Algorithms, Object-Oriented Programming, Database Management Systems, Design and Analysis of Algorithms, Machine Learning']] }
 ];
 
 const LANGUAGES = [
@@ -41,6 +49,8 @@ const LANGUAGES = [
 ];
 
 const CREDENTIALS = [
+  { title: '2nd Runner-Up, Datathon 2026', org: 'Coimbatore Institute of Technology', when: 'Achievement, 2026',
+    note: 'For VisionEstate, an AI-powered real estate platform using deep learning and semantic search.' },
   { title: 'Oracle Certified Professional: Java SE 17 Developer', org: 'Oracle', when: 'Issued Feb 2026',
     url: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=E39457C6C0C3B858D521C4F2BFA4B953A98217ED8C0B9CD9CFFC75E156B59E62' },
   { title: 'The Complete SQL Bootcamp: Go from Zero to Hero', org: 'Udemy', when: 'Issued Feb 2025',
@@ -53,14 +63,24 @@ const CATEGORIES = ['AI and automation', 'Data and analysis', 'Software and tool
 const PROJECTS = [
   { repo: 'TaxEase', title: 'TaxEase', cat: 'AI and automation', demo: 'https://tax-ease-ep2t.vercel.app',
     summary: 'Which ITR form should you file, and why? A rules engine picks the form from your tax documents, and a retrieval assistant answers questions on Indian income tax law with citations.',
-    stats: [['Form 16, AIS, TIS', 'documents read'], ['Cited', 'every law passage']],
+    stats: [['21 / 21', 'synthetic personas, correct form'], ['RAGAS', 'evaluated retrieval']],
     built: [
-      'A deterministic rules engine chooses the form and says which rule failed, because a language model can state eligibility rules wrongly.',
-      'Reads Form 16 with OCR, and AIS and TIS for sales of securities, property and crypto. Keeps the result provisional until open questions are answered.',
-      'Hybrid retrieval with cross-encoder reranking. Every law passage carries its Act, section and page, because the 1961 and 2025 Acts number sections differently.',
-      'Decision support only: it does not file returns or give tax advice.'
+      'Replaces manual Form 16 entry with automated document extraction and review. The rules engine returned the expected ITR form for 21 of 21 synthetic test personas.',
+      'RAG pipeline with section-aware chunking, Sentence Transformers embeddings and hybrid retrieval (BM25 and FAISS) fused by Reciprocal Rank Fusion, then cross-encoder reranking with source citations.',
+      'LLM evaluation harness with a golden Q&A set and RAGAS metrics: faithfulness, answer relevancy, context precision and recall.',
+      'OCR and LLM Form 16 pipeline (PyTesseract, Groq) with PAN masking. Decision support only: it does not file returns or give tax advice.'
     ],
-    tools: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'OCR', 'RAG'] },
+    tools: ['Python', 'FastAPI', 'Groq', 'LangChain', 'FAISS', 'BM25', 'RAGAS', 'PyTesseract', 'PostgreSQL', 'Next.js', 'TypeScript'] },
+  { title: 'VisionEstate', cat: 'AI and automation',
+    summary: 'A real estate image analysis platform with room classification, natural-language image search and duplicate-listing detection.',
+    stats: [['2nd runner-up', 'Datathon 2026'], ['512-d', 'CLIP embeddings']],
+    built: [
+      'Won 2nd Runner-Up at Datathon 2026, held at Coimbatore Institute of Technology.',
+      'Fine-tuned ResNet50 with transfer learning for 5 room classes, with confidence thresholding for unknown images.',
+      'Extracted structured metadata through multimodal LLM APIs (OpenAI and Gemini) with a heuristic fallback.',
+      'Built a vector search pipeline with 512-dimensional CLIP embeddings and a FAISS cosine-similarity index for text-to-image retrieval and threshold-based duplicate detection, served by FastAPI.'
+    ],
+    tools: ['Python', 'PyTorch', 'ResNet50', 'OpenCLIP', 'FAISS', 'FastAPI', 'SQLite', 'Next.js', 'React'] },
   { repo: 'amd-hackathon', title: 'Validator-gated AI agent', cat: 'AI and automation',
     summary: 'A token-efficient agent for the AMD Developer Hackathon. Local solvers handle what they can, models handle the rest, and every answer is checked before it is accepted.',
     stats: [['86.36%', '38 of 44 tasks, frozen evaluation'], ['0', 'tokens for high-confidence local solves'], ['600 s', 'global deadline']],
@@ -150,10 +170,11 @@ const PROJECTS = [
     summary: 'A hotel review sentiment analyzer with user sign-up and a React interface.',
     stats: [['Bi-LSTM', 'stacked model']],
     built: [
-      'Trains a stacked Bi-LSTM that labels a review positive or negative.',
-      'FastAPI backend with a SQLite user database, and a React frontend with sign-up, login and review submission.'
+      'Delivers real-time sentiment analysis end to end, from user signup to a positive or negative prediction with a confidence score.',
+      'Trained a stacked Bi-LSTM with 256-dimensional embeddings, dropout, batch normalization, early stopping, learning-rate scheduling and F1-based threshold tuning on a class-balanced dataset.',
+      'NLP preprocessing with tokenization, lemmatization and negation-aware stopword removal, behind a FastAPI inference API with Pydantic validation and SQLAlchemy and SQLite storage for a React frontend.'
     ],
-    tools: ['Python', 'TensorFlow', 'FastAPI', 'React', 'SQLite'] },
+    tools: ['Python', 'TensorFlow', 'Keras', 'NLTK', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'SQLite', 'React', 'Vite'] },
   { repo: 'QueueCTL', title: 'QueueCTL', cat: 'Software and tools',
     summary: 'A command-line background job queue with persistent storage, retries, exponential backoff and a dead letter queue.',
     stats: [['0', 'external dependencies']],

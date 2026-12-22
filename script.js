@@ -90,11 +90,12 @@ $('#credList').innerHTML = CREDENTIALS.map(c => `<div class="card">
   <div class="meta"><span class="tag">${esc(c.org)}</span><span>${esc(c.when)}</span></div>
   <h3>${esc(c.title)}</h3>
   ${c.id ? `<p>Credential ID ${esc(c.id)}</p>` : ''}
+  ${c.note ? `<p>${esc(c.note)}</p>` : ''}
   ${c.url ? `<div class="links"><a href="${esc(c.url)}" target="_blank" rel="noopener">Show credential</a></div>` : ''}</div>`).join('');
 
 /* projects */
 let gh = [], cat = 'All', q = '';
-const curated = new Set(PROJECTS.map(p => p.repo));
+const curated = new Set(PROJECTS.map(p => p.repo).filter(Boolean));
 const ghUrl = (name) => `https://github.com/${USER}/${name}`;
 
 function projectCard(p, i) {
@@ -107,7 +108,7 @@ function projectCard(p, i) {
       <ul>${p.built.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
       <div class="chips small">${p.tools.map(t => `<span>${esc(t)}</span>`).join('')}</div>
     </details>
-    <div class="links"><a href="${ghUrl(p.repo)}" target="_blank" rel="noopener">GitHub</a>
+    <div class="links">${p.repo ? `<a href="${ghUrl(p.repo)}" target="_blank" rel="noopener">GitHub</a>` : ''}
       ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo</a>` : ''}</div></article>`;
 }
 function archiveCard(r) {
