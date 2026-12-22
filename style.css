@@ -254,3 +254,41 @@ footer{padding:34px var(--gutter);font-size:12px;color:var(--muted);background:v
 .cloud,.section-sky{overflow:visible}
 .clouds{overflow:visible}
 html,body{overflow-x:clip}
+
+/* ===== phones ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,summary,.role-head,select{touch-action:manipulation}
+.hero{min-height:calc(100svh - var(--header))}
+#search,.jump-control select{font-size:16px}
+@media(max-width:800px){
+  .hero{padding-top:150px;padding-bottom:50px;min-height:auto}
+  .clouds{height:150px}
+  .c1{left:62%;top:6px;width:96px}
+  .c2{left:6%;top:36px;width:72px}
+  .hero h1{font-size:clamp(64px,20vw,110px)}
+  .block{padding:calc(var(--header) * .8) 0}
+  .section-toggle{width:44px;height:44px}
+  .section-toggle::before{left:15px;top:11px}
+  .section-heading{padding-bottom:26px}
+  .section-inner{padding-top:28px}
+  .cta .btn,.more-wrap .btn,.searchrow .btn{padding:14px 22px}
+  .searchrow{flex-direction:column;align-items:stretch}
+  .searchrow #search{max-width:none}
+  .filters button{padding:10px 16px}
+  .project{padding:30px 22px 24px}
+  .project.featured::before{margin:-30px -22px 6px}
+  .stats{gap:12px 22px}
+  .panel{position:fixed;left:16px;right:16px;top:calc(var(--header) - 6px);min-width:0;max-height:calc(100svh - var(--header) - 20px);overflow:auto}
+  .role::before{left:-37px}
+  .logo{min-width:0}
+  footer{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+}
+@media(max-width:400px){
+  .bar{gap:8px}
+  .bar-right{gap:8px}
+  .pill{padding:10px 16px}
+  .brand{font-size:11px}
+}
+@media(hover:none){
+  .btn:hover,.card:hover,.reveal.in .card:hover{transform:none}
+}
