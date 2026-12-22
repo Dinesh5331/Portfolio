@@ -1,20 +1,20 @@
 const USER = 'Dinesh5331';
 
 const HELP = [
-  ['Build ML systems end to end.', 'Data pipelines, models, retrieval, APIs and deployment, from raw data to something a user can open.'],
-  ['Answer from sources.', 'Retrieval-augmented assistants that search documents, rerank the matches and cite where each answer came from.'],
-  ['Make analysis easier to trust.', 'Backtests, validation checks and plain reports that show what a number means and where it stops being reliable.'],
+  ['Build software people can use.', 'Full-stack applications with FastAPI backends and React or Next.js interfaces, from API design to deployment.'],
+  ['Ship AI features that hold up.', 'Retrieval-augmented assistants, LLM routing and output validation, with citations and fallbacks instead of unchecked answers.'],
+  ['Engineer the data underneath.', 'Pipelines, SQL and ETL that move transactional and analytics data reliably, with validation and audit trails.'],
   ['Test ideas against evidence.', 'Release gates, A/B tests, drift monitoring and frozen evaluations, so a model is judged before it ships.'],
   ['Reduce repetitive work.', 'OCR, document processing and job queues that take over manual steps.']
 ];
 
 const TOOLS = {
   'Languages': ['Python', 'Java', 'C', 'C++', 'TypeScript', 'JavaScript', 'SQL', 'HTML', 'CSS'],
-  'Machine learning': ['PyTorch', 'PyTorch Geometric', 'TensorFlow', 'Keras', 'torchvision', 'ResNet50', 'Transfer learning', 'KNN', 'YOLO', 'scikit-learn', 'XGBoost', 'Random Forest', 'Graph neural networks', 'SMOTE'],
+  'Backend and web': ['FastAPI', 'Pydantic', 'SQLAlchemy', 'JWT', 'bcrypt', 'Next.js', 'React', 'Vite', 'TailwindCSS', 'Node.js', 'Tkinter', 'REST APIs'],
   'Language models and retrieval': ['LLMs', 'RAG', 'LangChain', 'RAGAS', 'HuggingFace', 'OpenCLIP', 'OpenAI and Gemini APIs', 'NLTK', 'Reciprocal Rank Fusion', 'FAISS', 'BM25', 'pgvector', 'Sentence-BERT', 'Cross-encoder reranking', 'Groq', 'Fireworks AI', 'Ollama', 'Tesseract OCR'],
+  'Machine learning': ['PyTorch', 'PyTorch Geometric', 'TensorFlow', 'Keras', 'torchvision', 'ResNet50', 'Transfer learning', 'KNN', 'YOLO', 'scikit-learn', 'XGBoost', 'Random Forest', 'Graph neural networks', 'SMOTE'],
   'Data and analysis': ['pandas', 'NumPy', 'Jupyter', 'MLflow', 'Data validation', 'Backtesting'],
   'Databases': ['PostgreSQL', 'MySQL', 'Microsoft SQL Server', 'SQLite'],
-  'Web and apps': ['FastAPI', 'Pydantic', 'SQLAlchemy', 'JWT', 'bcrypt', 'Next.js', 'React', 'Vite', 'TailwindCSS', 'Node.js', 'Tkinter', 'REST APIs'],
   'Vision': ['MediaPipe', 'OpenCV', 'PyMuPDF'],
   'Delivery': ['Docker', 'GitHub Actions', 'Git', 'Render', 'Vercel']
 };
