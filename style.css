@@ -249,3 +249,8 @@ footer{padding:34px var(--gutter);font-size:12px;color:var(--muted);background:v
 .meta{gap:12px}
 .more-wrap{margin-top:22px}
 .more-wrap[hidden]{display:none}
+
+/* clouds: never clip the outline or the drift */
+.cloud,.section-sky{overflow:visible}
+.clouds{overflow:visible}
+html,body{overflow-x:clip}
