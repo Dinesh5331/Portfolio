@@ -49,8 +49,6 @@ const LANGUAGES = [
 ];
 
 const CREDENTIALS = [
-  { title: '2nd Runner-Up, Datathon 2026', org: 'Coimbatore Institute of Technology', when: 'Achievement, 2026',
-    note: 'For VisionEstate, an AI-powered real estate platform using deep learning and semantic search.' },
   { title: 'Oracle Certified Professional: Java SE 17 Developer', org: 'Oracle', when: 'Issued Feb 2026',
     url: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=E39457C6C0C3B858D521C4F2BFA4B953A98217ED8C0B9CD9CFFC75E156B59E62' },
   { title: 'The Complete SQL Bootcamp: Go from Zero to Hero', org: 'Udemy', when: 'Issued Feb 2025',
