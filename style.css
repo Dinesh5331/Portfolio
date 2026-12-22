@@ -292,3 +292,10 @@ button,summary,.role-head,select{touch-action:manipulation}
 @media(hover:none){
   .btn:hover,.card:hover,.reveal.in .card:hover{transform:none}
 }
+
+/* clouds sit in their own band above the name and never cover text */
+.hero{padding-top:200px}
+.hero h1,.hero-side{position:relative;z-index:2}
+.clouds{z-index:0;height:170px}
+.c1{top:24px}.c2{top:52px}
+@media(max-width:800px){.hero{padding-top:190px}.c1{top:6px}.c2{top:30px}}
