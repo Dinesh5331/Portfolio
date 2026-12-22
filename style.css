@@ -241,3 +241,11 @@ footer{padding:34px var(--gutter);font-size:12px;color:var(--muted);background:v
 @media(prefers-reduced-motion:reduce){.mask-line>span,.mask-line>span::after,[data-reveal],.reveal .chips span,.reveal .card,.reveal .project{transform:none!important;opacity:1!important;clip-path:none!important}}
 .section-inner{transition:padding-top .55s cubic-bezier(.2,.8,.2,1)}.section-body.collapsed .section-inner{padding-top:0}
 .section-heading h2{cursor:pointer}
+
+/* featured projects */
+.project.featured{border-color:color-mix(in srgb,var(--accent) 55%,var(--rule));background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface) 60%);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}
+.project.featured::before{content:"";display:block;height:4px;margin:-36px -32px 6px;border-radius:8px 8px 0 0;background:var(--accent)}
+.star{color:var(--accent);font-weight:600}
+.meta{gap:12px}
+.more-wrap{margin-top:22px}
+.more-wrap[hidden]{display:none}

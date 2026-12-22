@@ -119,13 +119,13 @@ $('#credList').innerHTML = CREDENTIALS.map(c => `<div class="card">
   ${c.url ? `<div class="links"><a href="${esc(c.url)}" target="_blank" rel="noopener">Show credential</a></div>` : ''}</div>`).join('');
 
 /* projects */
-let gh = [], cat = 'All', q = '';
+let gh = [], cat = 'All', q = '', showAll = false;
 const curated = new Set(PROJECTS.map(p => p.repo).filter(Boolean));
 const ghUrl = (name) => `https://github.com/${USER}/${name}`;
 
 function projectCard(p, i) {
-  return `<article class="project" style="animation-delay:${i * 40}ms">
-    <div class="meta"><span class="tag">${esc(p.cat)}</span></div>
+  return `<article class="project${p.featured ? ' featured' : ''}" style="animation-delay:${i * 40}ms">
+    <div class="meta"><span class="tag">${esc(p.cat)}</span>${p.featured ? '<span class="star">★ Featured</span>' : ''}</div>
     <h3>${esc(p.title)}</h3>
     <p>${esc(p.summary)}</p>
     ${p.stats && p.stats.length ? `<dl class="stats">${p.stats.map(([v, l]) => `<div><dt>${esc(v)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl>` : ''}
@@ -147,14 +147,21 @@ function archiveCard(r) {
 
 function render() {
   const hit = (txt) => txt.toLowerCase().includes(q);
+  const filtering = q !== '' || cat !== 'All';
   const list = PROJECTS.filter(p => (cat === 'All' || p.cat === cat) &&
-    hit([p.title, p.summary, p.cat, p.tools.join(' '), p.built.join(' ')].join(' ')));
+    hit([p.title, p.summary, p.cat, p.tools.join(' '), p.built.join(' ')].join(' ')))
+    .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
   const rest = cat === 'All' ? gh.filter(r => hit(r.name + ' ' + (r.description || ''))) : [];
   const n = list.length + rest.length;
-  $('#count').textContent = `${n} project${n === 1 ? '' : 's'}`;
-  $('#featured').innerHTML = list.map(projectCard).join('') || '<p class="empty">No projects match. Try another word or clear the filters.</p>';
-  $('#archiveHead').hidden = $('#archive').hidden = !rest.length;
-  $('#archive').innerHTML = rest.map(archiveCard).join('');
+  const hidden = filtering || showAll ? 0 : list.filter(p => !p.featured).length + rest.length;
+  const shown = filtering || showAll ? list : list.filter(p => p.featured);
+  $('#count').textContent = filtering || showAll ? `${n} project${n === 1 ? '' : 's'}` : `${shown.length} featured of ${n} projects`;
+  $('#featured').innerHTML = shown.map(projectCard).join('') || '<p class="empty">No projects match. Try another word or clear the filters.</p>';
+  $('#moreWrap').hidden = !hidden;
+  $('#showMore').textContent = `Show all projects (${hidden} more)`;
+  const showRest = (filtering || showAll) && rest.length;
+  $('#archiveHead').hidden = $('#archive').hidden = !showRest;
+  $('#archive').innerHTML = showRest ? rest.map(archiveCard).join('') : '';
 }
 
 $('#filters').innerHTML = ['All', ...CATEGORIES].map(c => `<button data-c="${esc(c)}" class="${c === cat ? 'on' : ''}">${esc(c)}</button>`).join('');
@@ -165,7 +172,8 @@ $('#filters').onclick = (e) => {
   render();
 };
 $('#search').oninput = (e) => { q = e.target.value.trim().toLowerCase(); render(); };
-$('#clear').onclick = () => { q = ''; cat = 'All'; $('#search').value = ''; document.querySelectorAll('#filters button').forEach(b => b.classList.toggle('on', b.dataset.c === 'All')); render(); };
+$('#showMore').onclick = () => { showAll = true; render(); };
+$('#clear').onclick = () => { q = ''; cat = 'All'; showAll = false; $('#search').value = ''; document.querySelectorAll('#filters button').forEach(b => b.classList.toggle('on', b.dataset.c === 'All')); render(); };
 
 render();
 fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`)

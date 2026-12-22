@@ -61,7 +61,7 @@ const CATEGORIES = ['AI and automation', 'Data and analysis', 'Software and tool
 
 // Each project: summary (one line), stats [[value, label]], built (how I built it), tools, demo (optional)
 const PROJECTS = [
-  { repo: 'TaxEase', title: 'TaxEase', cat: 'AI and automation', demo: 'https://tax-ease-ep2t.vercel.app',
+  { featured: true, repo: 'TaxEase', title: 'TaxEase', cat: 'AI and automation', demo: 'https://tax-ease-ep2t.vercel.app',
     summary: 'Which ITR form should you file, and why? A rules engine picks the form from your tax documents, and a retrieval assistant answers questions on Indian income tax law with citations.',
     stats: [['21 / 21', 'synthetic personas, correct form'], ['RAGAS', 'evaluated retrieval']],
     built: [
@@ -71,7 +71,7 @@ const PROJECTS = [
       'OCR and LLM Form 16 pipeline (PyTesseract, Groq) with PAN masking. Decision support only: it does not file returns or give tax advice.'
     ],
     tools: ['Python', 'FastAPI', 'Groq', 'LangChain', 'FAISS', 'BM25', 'RAGAS', 'PyTesseract', 'PostgreSQL', 'Next.js', 'TypeScript'] },
-  { title: 'VisionEstate', cat: 'AI and automation', repoUrl: 'https://github.com/asrithtanniru/VisionEstate',
+  { featured: true, title: 'VisionEstate', cat: 'AI and automation', repoUrl: 'https://github.com/asrithtanniru/VisionEstate',
     summary: 'A real estate image analysis platform with room classification, natural-language image search and duplicate-listing detection.',
     stats: [['2nd runner-up', 'Datathon 2026'], ['512-d', 'CLIP embeddings']],
     built: [
@@ -81,7 +81,7 @@ const PROJECTS = [
       'Built a vector search pipeline with 512-dimensional CLIP embeddings and a FAISS cosine-similarity index for text-to-image retrieval and threshold-based duplicate detection, served by FastAPI.'
     ],
     tools: ['Python', 'PyTorch', 'ResNet50', 'OpenCLIP', 'FAISS', 'FastAPI', 'SQLite', 'Next.js', 'React'] },
-  { repo: 'amd-hackathon', title: 'Validator-gated AI agent', cat: 'AI and automation',
+  { featured: true, repo: 'amd-hackathon', title: 'Validator-gated AI agent', cat: 'AI and automation',
     summary: 'A token-efficient agent for the AMD Developer Hackathon. Local solvers handle what they can, models handle the rest, and every answer is checked before it is accepted.',
     stats: [['86.36%', '38 of 44 tasks, frozen evaluation'], ['0', 'tokens for high-confidence local solves'], ['600 s', 'global deadline']],
     built: [
@@ -118,7 +118,7 @@ const PROJECTS = [
       'Strict prompting keeps answers inside the retrieved documents to prevent hallucination.'
     ],
     tools: ['Python', 'FAISS', 'RAG'] },
-  { repo: 'airconnex', title: 'AirConnex', cat: 'Data and analysis', demo: 'https://airconnex.onrender.com/',
+  { featured: true, repo: 'airconnex', title: 'AirConnex', cat: 'Data and analysis', demo: 'https://airconnex.onrender.com/',
     summary: 'Can a passenger make a connecting flight? A classifier labels each connection Safe, Tight or Risky across 50 airports. All data is simulated.',
     stats: [['50', 'airports'], ['3', 'risk classes']],
     built: [
