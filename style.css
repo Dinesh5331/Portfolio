@@ -240,3 +240,4 @@ footer{padding:34px var(--gutter);font-size:12px;color:var(--muted);background:v
 }
 @media(prefers-reduced-motion:reduce){.mask-line>span,.mask-line>span::after,[data-reveal],.reveal .chips span,.reveal .card,.reveal .project{transform:none!important;opacity:1!important;clip-path:none!important}}
 .section-inner{transition:padding-top .55s cubic-bezier(.2,.8,.2,1)}.section-body.collapsed .section-inner{padding-top:0}
+.section-heading h2{cursor:pointer}

@@ -36,13 +36,37 @@ addEventListener('scroll', () => {
 const io = new IntersectionObserver((es) => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: 0.05 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-/* collapsible sections */
-document.querySelectorAll('.section-toggle').forEach(btn => btn.addEventListener('click', () => {
-  const open = btn.getAttribute('aria-expanded') !== 'true';
+/* collapsible sections: closed by default, the triangle or the title opens them */
+function setSection(btn, open) {
   btn.setAttribute('aria-expanded', open);
   btn.setAttribute('aria-label', (open ? 'Collapse' : 'Expand') + btn.getAttribute('aria-label').replace(/^\w+/, ''));
   document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('collapsed', !open);
-}));
+}
+document.querySelectorAll('.section-toggle').forEach(btn => {
+  const flip = () => setSection(btn, btn.getAttribute('aria-expanded') !== 'true');
+  btn.addEventListener('click', flip);
+  btn.closest('.section-title').querySelector('h2').addEventListener('click', flip);
+});
+function openSectionFor(el) {
+  const body = el && el.closest('.section-body');
+  if (body && body.classList.contains('collapsed')) setSection(document.querySelector(`[aria-controls="${body.id}"]`), true);
+}
+function openHash() {
+  const t = location.hash && document.querySelector(location.hash);
+  if (!t) return;
+  const sec = t.closest('section');
+  const btn = sec && sec.querySelector('.section-toggle');
+  if (btn && btn.getAttribute('aria-expanded') !== 'true') setSection(btn, true);
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const t = document.querySelector(a.getAttribute('href'));
+  const btn = t && t.closest('section') && t.closest('section').querySelector('.section-toggle');
+  if (btn && btn.getAttribute('aria-expanded') !== 'true') setSection(btn, true);
+});
+addEventListener('hashchange', openHash);
+openHash();
 
 /* route line: fills as you scroll through the list, dots light up when reached */
 const routes = [...document.querySelectorAll('.roles')];
@@ -81,6 +105,7 @@ document.addEventListener('click', (e) => {
 $('#role-jump').onchange = (e) => {
   const el = document.getElementById(e.target.value);
   if (!el) return;
+  openSectionFor(el);
   el.querySelector('.role-head').setAttribute('aria-expanded', 'true');
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   e.target.value = '';
