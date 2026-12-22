@@ -126,6 +126,8 @@ const ghUrl = (name) => `https://github.com/${USER}/${name}`;
 function projectCard(p, i) {
   return `<article class="project${p.featured ? ' featured' : ''}" style="animation-delay:${i * 40}ms">
     <div class="meta"><span class="tag">${esc(p.cat)}</span>${p.featured ? '<span class="star">★ Featured</span>' : ''}</div>
+    ${p.image ? `<figure class="shot"><img src="${esc(p.image.src)}" width="${p.image.w}" height="${p.image.h}" alt="${esc(p.image.alt)}" loading="lazy" decoding="async"><figcaption>${esc(p.image.caption)}</figcaption></figure>`
+      : p.flow ? `<figure class="flow"><ol aria-label="Pipeline for ${esc(p.title)}">${p.flow.map(s => `<li>${esc(s)}</li>`).join('')}</ol><figcaption>Pipeline, as described in the project README.</figcaption></figure>` : ''}
     <h3>${esc(p.title)}</h3>
     <p>${esc(p.summary)}</p>
     ${p.stats && p.stats.length ? `<dl class="stats">${p.stats.map(([v, l]) => `<div><dt>${esc(v)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl>` : ''}
