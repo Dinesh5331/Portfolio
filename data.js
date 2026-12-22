@@ -61,9 +61,9 @@ const CATEGORIES = ['AI and automation', 'Data and analysis', 'Software and tool
 const PROJECTS = [
   { featured: true, repo: 'TaxEase', title: 'TaxEase', cat: 'AI and automation', demo: 'https://tax-ease-ep2t.vercel.app',
     summary: 'Which ITR form should you file, and why? A rules engine picks the form from your tax documents, and a retrieval assistant answers questions on Indian income tax law with citations.',
-    stats: [['21 / 21', 'synthetic personas, correct form'], ['RAGAS', 'evaluated retrieval']],
+    stats: [['RAGAS', 'evaluated retrieval']],
     built: [
-      'Replaces manual Form 16 entry with automated document extraction and review. The rules engine returned the expected ITR form for 21 of 21 synthetic test personas.',
+      'Replaces manual Form 16 entry with automated document extraction and review.',
       'RAG pipeline with section-aware chunking, Sentence Transformers embeddings and hybrid retrieval (BM25 and FAISS) fused by Reciprocal Rank Fusion, then cross-encoder reranking with source citations.',
       'LLM evaluation harness with a golden Q&A set and RAGAS metrics: faithfulness, answer relevancy, context precision and recall.',
       'OCR and LLM Form 16 pipeline (PyTesseract, Groq) with PAN masking. Decision support only: it does not file returns or give tax advice.'
